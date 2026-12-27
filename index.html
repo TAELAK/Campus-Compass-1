@@ -1,12 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Compass</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241d35"><meta name="description" content="A mobile-first campus wayfinding guide for VIVA College students and visitors.">
+  <title>Campus Compass | VIVA College</title><link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<header class="hero"><div class="brand">✦ CAMPUS COMPASS</div><p class="eyebrow">YOUR CAMPUS, MADE EASY</p><h1>Find your way.</h1><p>Find classrooms, labs, offices and everyday facilities.</p><label class="search"><span>⌕</span><input id="q" placeholder="Try Lab 3, library or xerox..." type="search"><button id="clear">×</button></label><small>Search using the words students normally use.</small></header>
-<main>
-<section id="home"><p class="eyebrow purple">EXPLORE CAMPUS</p><h2>Browse campus</h2><div class="categories"><button data-cat="Classroom">▤ Classrooms</button><button data-cat="Laboratory">⚗ Laboratories</button><button data-cat="Office">▣ Offices</button><button data-cat="Facility">♧ Facilities</button></div><h2>Popular places</h2><div id="popular" class="list"></div></section>
-<section><p class="eyebrow purple">BROWSE</p><h2>Places by floor</h2><div id="floors" class="chips"></div></section>
-<section id="results" class="hide"><p class="eyebrow purple">SEARCH</p><h2 id="resultTitle">Search results</h2><p id="count" class="muted"></p><div id="matches" class="list"></div><div id="empty" class="empty hide"><h3>No places found</h3><p>Check spelling or try library, xerox or canteen.</p><button id="all">Show all places</button></div></section>
-<section id="detail" class="hide"><button id="back" class="back">← Back</button><div class="photo">ADD YOUR CAMPUS PHOTO</div><article class="glass"><p id="category" class="eyebrow purple"></p><h2 id="name"></h2><p id="building" class="muted"></p><div class="facts"><div><small>FLOOR</small><b id="floor"></b></div><div><small>LANDMARK</small><b id="landmark"></b></div></div><h3>Directions from the main gate</h3><ol id="directions"></ol><p id="timing" class="muted"></p></article></section>
-<p class="notice">Sample campus data only. Replace locations, directions, timings and photos with details verified on your campus walk.</p>
-</main><nav><button id="homeNav">⌂<small>Home</small></button><button id="floorNav">▦<small>Floors</small></button><button id="facilityNav">♧<small>Facilities</small></button></nav>
-<script src="places.js"></script><script src="app.js"></script></body></html>
+  <header class="topbar"><a class="brand" href="#top" aria-label="Campus Compass home"><span class="brand-mark">✦</span><span>Campus Compass<small>VIVA COLLEGE · VIRAR</small></span></a><a class="top-link" href="#quick-links">Quick links ↗</a></header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy"><p class="eyebrow">A FRIENDLY CAMPUS GUIDE</p><h1>Find your place.<br><em>Find your way.</em></h1><p class="lede">Search rooms, explore floors and get a clearer picture of the campus before you arrive.</p>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search room number, lab, office…" autocomplete="off"><button id="clearSearch" type="button" aria-label="Clear search">×</button></label>
+        <p class="search-hint">Try “Library”, “Room 317”, “Principal” or “Physics Lab”.</p>
+      </div>
+      <div class="hero-photo"><img src="assets/images/campus-exterior.webp" alt="Exterior view of the college building"><span class="photo-tag">Campus exterior</span></div>
+    </section>
+
+    <section class="wrap section" id="browse"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Browse by floor</h2></div><p class="muted">Choose a floor to see its listed rooms and facilities.</p></div><div id="floorButtons" class="floor-grid"></div></section>
+
+    <section class="wrap section" id="resultsSection"><div class="section-heading"><div><p class="eyebrow">CAMPUS DIRECTORY</p><h2 id="resultsTitle">Popular places</h2></div><span id="resultCount" class="count"></span></div><div id="placeList" class="place-grid"></div><p id="noResults" class="empty hidden">No matching places. Try a room number or a shorter keyword.</p></section>
+
+    <section class="wrap section gallery-section" id="gallery"><div class="section-heading"><div><p class="eyebrow">CAMPUS IN PICTURES</p><h2>Photo gallery</h2></div><p class="muted">General campus views. Photos are not assigned to individual rooms unless confirmed.</p></div><div id="photoGallery" class="gallery-grid"></div></section>
+
+    <section class="wrap section" id="quick-links"><div class="section-heading"><div><p class="eyebrow">OFFICIAL RESOURCES</p><h2>Quick Links & Official QR Codes</h2></div><p class="muted">Scan with a phone camera or open the link directly.</p></div><div id="qrGrid" class="qr-grid"></div><p class="footnote">Admission dates and portals can change. Always check the college notice before applying.</p></section>
+
+    <section class="wrap note-panel"><div><p class="eyebrow">PLEASE NOTE</p><h2>Check the verification label</h2><p>Official room listings confirm a room name and floor, not necessarily its current use or the exact walking route. Student-reported details and approximate guidance are labelled separately. Please confirm uncertain details with college staff before relying on them.</p></div><a href="https://vivacollege.org/" target="_blank" rel="noopener">Official college website ↗</a></section>
+  </main>
+  <footer class="footer"><span>Campus Compass · Student navigation project</span><span>Built with HTML, CSS & JavaScript</span></footer>
+  <dialog id="placeDialog" class="detail-dialog"><button id="closeDialog" class="dialog-close" aria-label="Close">×</button><div id="placeDetail"></div></dialog>
+  <script src="places.js"></script><script src="app.js"></script>
+</body></html>
